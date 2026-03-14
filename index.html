@@ -442,7 +442,7 @@
         // High scores
         function getHighScores() {
             const scores = localStorage.getItem('starshipTroopersScores');
-            return scores ? JSON.parse(scores) : [];
+            try { return scores ? JSON.parse(scores) : []; } catch { return []; }
         }
 
         function saveHighScore(name, score, wave) {
